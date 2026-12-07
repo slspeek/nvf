@@ -91,6 +91,21 @@
                 markdown.enable = true;
                 bash.enable = true;
               };
+
+              formatter.conform-nvim = {
+                enable = true;
+                setupOpts = {
+                  formatters_by_ft = {
+                    tex = [ "tex-fmt" ];
+                    plaintex = [ "tex-fmt" ];
+                    bib = [ "tex-fmt" ];
+                  };
+                  format_on_save = {
+                    timeout_ms = 2000;
+                    lsp_format = "fallback";
+                  };
+                };
+              };
               extraPlugins = {
                 vimtex = {
                   package = pkgs.vimPlugins.vimtex;
@@ -151,6 +166,7 @@
                 texEnv
                 pkgs.texlab
                 pkgs.zathura
+                pkgs.tex-fmt
               ];
             };
           }
